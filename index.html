@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NSCLC Clinical Navigator — NCCN v3.2023</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAF9F6;
+  --bg-card: #FFFFFF;
+  --bg-section: #F5F4F0;
+  --text-primary: #1A1A1A;
+  --text-secondary: #5A5A5A;
+  --text-tertiary: #8A8A8A;
+  --accent: #2563EB;
+  --accent-light: #EFF6FF;
+  --accent-dark: #1D4ED8;
+  --border: #E5E4E0;
+  --border-focus: #2563EB;
+  --success: #059669;
+  --success-light: #ECFDF5;
+  --warning: #D97706;
+  --warning-light: #FFFBEB;
+  --danger: #DC2626;
+  --danger-light: #FEF2F2;
+  --purple: #7C3AED;
+  --purple-light: #F5F3FF;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { font-size:15px; }
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text-primary);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* Mobile shell */
+.app-shell { max-width:430px; margin:0 auto; min-height:100vh; position:relative; }
+
+/* Header */
+.app-header {
+  position:sticky; top:0; z-index:100;
+  background:rgba(250,249,246,0.92);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  padding:12px 20px;
+  border-bottom:1px solid var(--border);
+}
+.header-top { display:flex; align-items:center; justify-content:space-between; }
+.header-brand { display:flex; align-items:center; gap:10px; }
+.header-logo {
+  width:36px; height:36px; border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),#6366F1);
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-weight:700; font-size:13px;
+}
+.header-title { font-family:'Instrument Serif',serif; font-size:20px; letter-spacing:-0.3px; }
+.header-subtitle { font-size:11px; color:var(--text-tertiary); font-weight:500; letter-spacing:0.5px; text-transform:uppercase; }
+.header-badge {
+  font-size:10px; font-weight:600; color:var(--accent);
+  background:var(--accent-light); padding:4px 10px; border-radius:20px;
+}
+
+/* Navigation tabs */
+.nav-tabs {
+  display:flex; gap:2px; padding:16px 20px 0; overflow-x:auto;
+  -webkit-overflow-scrolling:touch; scrollbar-width:none;
+}
+.nav-tabs::-webkit-scrollbar { display:none; }
+.nav-tab {
+  flex-shrink:0; padding:10px 16px; border-radius:var(--radius-sm) var(--radius-sm) 0 0;
+  font-size:12px; font-weight:600; color:var(--text-tertiary);
+  background:transparent; border:none; cursor:pointer;
+  transition:all 0.2s; white-space:nowrap; position:relative;
+  letter-spacing:0.2px;
+}
+.nav-tab.active { color:var(--accent); background:var(--bg-card); }
+.nav-tab.active::after {
+  content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+  width:20px; height:2.5px; background:var(--accent); border-radius:2px;
+}
+.nav-tab svg { width:14px; height:14px; margin-right:5px; vertical-align:-2px; }
+
+/* Main content */
+.main-content { padding:0 20px 100px; }
+.page { display:none; animation:fadeUp 0.3s ease; }
+.page.active { display:block; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+/* Cards */
+.card {
+  background:var(--bg-card); border-radius:var(--radius);
+  border:1px solid var(--border); padding:20px;
+  margin-top:16px; box-shadow:var(--shadow-sm);
+}
+.card-header { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+.card-icon {
+  width:32px; height:32px; border-radius:var(--radius-sm);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.card-icon svg { width:16px; height:16px; }
+.card-title { font-size:14px; font-weight:600; }
+.card-desc { font-size:12px; color:var(--text-secondary); margin-top:2px; }
+
+/* Form elements */
+.form-group { margin-bottom:16px; }
+.form-label {
+  display:block; font-size:11px; font-weight:600;
+  color:var(--text-secondary); margin-bottom:6px;
+  text-transform:uppercase; letter-spacing:0.5px;
+}
+.form-input, .form-select {
+  width:100%; padding:10px 14px; border:1.5px solid var(--border);
+  border-radius:var(--radius-sm); font-family:'DM Sans',sans-serif;
+  font-size:14px; background:var(--bg); transition:all 0.2s;
+  color:var(--text-primary);
+}
+.form-input:focus, .form-select:focus {
+  outline:none; border-color:var(--border-focus);
+  box-shadow:0 0 0 3px rgba(37,99,235,0.1);
+}
+.form-select { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%235A5A5A' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; padding-right:36px; }
+
+/* Toggle pills */
+.toggle-group { display:flex; flex-wrap:wrap; gap:6px; }
+.toggle-pill {
+  padding:8px 14px; border-radius:20px; font-size:12px; font-weight:500;
+  border:1.5px solid var(--border); background:var(--bg);
+  cursor:pointer; transition:all 0.2s; color:var(--text-secondary);
+}
+.toggle-pill.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+.toggle-pill:hover:not(.active) { border-color:var(--text-tertiary); }
+
+/* Buttons */
+.btn {
+  width:100%; padding:13px; border:none; border-radius:var(--radius-sm);
+  font-family:'DM Sans',sans-serif; font-size:14px; font-weight:600;
+  cursor:pointer; transition:all 0.2s;
+}
+.btn-primary { background:var(--accent); color:#fff; }
+.btn-primary:hover { background:var(--accent-dark); }
+.btn-primary:active { transform:scale(0.98); }
+.btn-outline { background:transparent; color:var(--accent); border:1.5px solid var(--accent); }
+.btn-sm { width:auto; padding:8px 16px; font-size:12px; }
+
+/* Result panels */
+.result-panel {
+  border-radius:var(--radius); padding:16px; margin-top:16px;
+  border:1.5px solid; animation:fadeUp 0.3s ease;
+}
+.result-panel.info { background:var(--accent-light); border-color:#BFDBFE; }
+.result-panel.success { background:var(--success-light); border-color:#A7F3D0; }
+.result-panel.warning { background:var(--warning-light); border-color:#FDE68A; }
+.result-panel.danger { background:var(--danger-light); border-color:#FECACA; }
+.result-panel.purple { background:var(--purple-light); border-color:#DDD6FE; }
+.result-title { font-size:14px; font-weight:700; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+.result-body { font-size:13px; line-height:1.6; color:var(--text-secondary); }
+.result-body strong { color:var(--text-primary); font-weight:600; }
+
+/* Tag / badge */
+.tag {
+  display:inline-block; padding:3px 10px; border-radius:20px;
+  font-size:10px; font-weight:600; letter-spacing:0.3px;
+}
+.tag-blue { background:var(--accent-light); color:var(--accent); }
+.tag-green { background:var(--success-light); color:var(--success); }
+.tag-amber { background:var(--warning-light); color:var(--warning); }
+.tag-red { background:var(--danger-light); color:var(--danger); }
+.tag-purple { background:var(--purple-light); color:var(--purple); }
+
+/* Stage badge */
+.stage-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:6px 14px; border-radius:var(--radius-sm);
+  font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600;
+}
+
+/* Timeline */
+.timeline { position:relative; padding-left:24px; margin-top:12px; }
+.timeline::before { content:''; position:absolute; left:7px; top:4px; bottom:4px; width:2px; background:var(--border); }
+.timeline-item { position:relative; padding-bottom:16px; }
+.timeline-item:last-child { padding-bottom:0; }
+.timeline-dot {
+  position:absolute; left:-21px; top:4px; width:12px; height:12px;
+  border-radius:50%; border:2.5px solid var(--accent); background:var(--bg-card);
+}
+.timeline-item.done .timeline-dot { background:var(--accent); }
+.timeline-title { font-size:13px; font-weight:600; }
+.timeline-desc { font-size:12px; color:var(--text-secondary); margin-top:2px; }
+
+/* Checklist */
+.check-item {
+  display:flex; align-items:flex-start; gap:10px;
+  padding:10px 0; border-bottom:1px solid var(--border);
+}
+.check-item:last-child { border-bottom:none; }
+.check-box {
+  flex-shrink:0; width:20px; height:20px; border-radius:6px;
+  border:2px solid var(--border); cursor:pointer; transition:all 0.2s;
+  display:flex; align-items:center; justify-content:center; margin-top:1px;
+}
+.check-box.checked { background:var(--accent); border-color:var(--accent); }
+.check-box.checked::after { content:'✓'; color:#fff; font-size:12px; font-weight:700; }
+.check-text { font-size:13px; line-height:1.5; }
+.check-text.checked { color:var(--text-tertiary); text-decoration:line-through; }
+
+/* Molecular panel */
+.biomarker-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+.biomarker-item {
+  padding:12px; border-radius:var(--radius-sm); border:1.5px solid var(--border);
+  background:var(--bg); cursor:pointer; transition:all 0.2s; text-align:center;
+}
+.biomarker-item:hover { border-color:var(--text-tertiary); }
+.biomarker-item.positive { border-color:var(--danger); background:var(--danger-light); }
+.biomarker-item.negative { border-color:var(--success); background:var(--success-light); }
+.biomarker-name { font-size:12px; font-weight:700; font-family:'JetBrains Mono',monospace; }
+.biomarker-status { font-size:10px; color:var(--text-tertiary); margin-top:2px; font-weight:500; }
+
+/* Surveillance calendar */
+.surv-row {
+  display:flex; align-items:center; gap:12px; padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+.surv-row:last-child { border-bottom:none; }
+.surv-time {
+  flex-shrink:0; width:72px; font-family:'JetBrains Mono',monospace;
+  font-size:11px; font-weight:500; color:var(--accent);
+}
+.surv-content { flex:1; }
+.surv-title { font-size:13px; font-weight:600; }
+.surv-detail { font-size:11px; color:var(--text-secondary); margin-top:1px; }
+
+/* Accordion */
+.accordion { margin-top:12px; }
+.accordion-item { border-bottom:1px solid var(--border); }
+.accordion-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 0; cursor:pointer; font-size:13px; font-weight:600;
+}
+.accordion-header .arrow { transition:transform 0.2s; font-size:12px; color:var(--text-tertiary); }
+.accordion-header.open .arrow { transform:rotate(180deg); }
+.accordion-body {
+  max-height:0; overflow:hidden; transition:max-height 0.3s ease;
+  font-size:12px; line-height:1.7; color:var(--text-secondary);
+}
+.accordion-body.open { max-height:2000px; padding-bottom:14px; }
+
+/* Sections separator */
+.section-title {
+  font-size:11px; font-weight:700; color:var(--text-tertiary);
+  text-transform:uppercase; letter-spacing:1px;
+  margin:24px 0 4px; padding-top:8px;
+}
+
+/* Performance status */
+.ps-option {
+  padding:12px 14px; border:1.5px solid var(--border); border-radius:var(--radius-sm);
+  margin-bottom:8px; cursor:pointer; transition:all 0.2s;
+}
+.ps-option:hover { border-color:var(--text-tertiary); }
+.ps-option.selected { border-color:var(--accent); background:var(--accent-light); }
+.ps-label { font-size:13px; font-weight:600; }
+.ps-desc { font-size:11px; color:var(--text-secondary); margin-top:2px; }
+
+/* Tooltip info */
+.info-tip {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:16px; height:16px; border-radius:50%; background:var(--border);
+  font-size:10px; font-weight:700; color:var(--text-secondary); cursor:help;
+}
+
+/* Treatment pathway node */
+.tx-node {
+  padding:12px 16px; border-radius:var(--radius-sm); margin-bottom:8px;
+  border-left:3px solid; font-size:13px;
+}
+.tx-node.preferred { border-left-color:var(--accent); background:var(--accent-light); }
+.tx-node.recommended { border-left-color:var(--success); background:var(--success-light); }
+.tx-node.circumstance { border-left-color:var(--warning); background:var(--warning-light); }
+.tx-node .tx-cat { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:3px; }
+.tx-node.preferred .tx-cat { color:var(--accent); }
+.tx-node.recommended .tx-cat { color:var(--success); }
+.tx-node.circumstance .tx-cat { color:var(--warning); }
+.tx-node .tx-drug { font-weight:600; }
+.tx-node .tx-note { font-size:11px; color:var(--text-secondary); margin-top:4px; }
+
+/* Nodule flow */
+.flow-step {
+  background:var(--bg); border:1.5px solid var(--border); border-radius:var(--radius);
+  padding:14px; margin-bottom:10px; position:relative;
+}
+.flow-step::after {
+  content:'↓'; position:absolute; bottom:-12px; left:50%;
+  transform:translateX(-50%); color:var(--text-tertiary); font-size:12px;
+}
+.flow-step:last-child::after { display:none; }
+
+/* Bottom navigation */
+.bottom-nav {
+  position:fixed; bottom:0; left:50%; transform:translateX(-50%);
+  width:100%; max-width:430px; background:rgba(250,249,246,0.95);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--border); display:flex; z-index:100;
+  padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+}
+.bottom-tab {
+  flex:1; display:flex; flex-direction:column; align-items:center;
+  gap:3px; padding:8px 4px; border:none; background:none;
+  cursor:pointer; color:var(--text-tertiary); transition:all 0.2s;
+}
+.bottom-tab.active { color:var(--accent); }
+.bottom-tab svg { width:20px; height:20px; }
+.bottom-tab span { font-size:9.5px; font-weight:600; letter-spacing:0.2px; }
+
+/* Utility */
+.mt-8 { margin-top:8px; }
+.mt-12 { margin-top:12px; }
+.mt-16 { margin-top:16px; }
+.mt-24 { margin-top:24px; }
+.text-center { text-align:center; }
+.flex-between { display:flex; justify-content:space-between; align-items:center; }
+.divider { height:1px; background:var(--border); margin:16px 0; }
+.mono { font-family:'JetBrains Mono',monospace; }
+.text-sm { font-size:12px; }
+.text-xs { font-size:11px; }
+.hidden { display:none!important; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width:3px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+<!-- Header -->
+<header class="app-header">
+  <div class="header-top">
+    <div class="header-brand">
+      <div class="header-logo">N</div>
+      <div>
+        <div class="header-title">NSCLC Navigator</div>
+        <div class="header-subtitle">NCCN Guidelines v3.2023</div>
+      </div>
+    </div>
+    <div class="header-badge">Clinical Use</div>
+  </div>
+</header>
+
+<!-- Content pages -->
+<div class="main-content">
+
+<!-- ====== PAGE 1: STAGING ====== -->
+<div class="page active" id="page-staging">
+  <div class="section-title" style="margin-top:16px">TNM Staging Calculator</div>
+  <div class="card" style="margin-top:8px">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--accent-light);color:var(--accent)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <div>
+        <div class="card-title">Tumor Classification (T)</div>
+        <div class="card-desc">Select primary tumor descriptor</div>
+      </div>
+    </div>
+    <div class="toggle-group" id="t-group">
+      <div class="toggle-pill" data-val="Tis" onclick="selectT(this)">Tis</div>
+      <div class="toggle-pill" data-val="T1a" onclick="selectT(this)">T1a ≤1cm</div>
+      <div class="toggle-pill" data-val="T1b" onclick="selectT(this)">T1b ≤2cm</div>
+      <div class="toggle-pill" data-val="T1c" onclick="selectT(this)">T1c ≤3cm</div>
+      <div class="toggle-pill" data-val="T2a" onclick="selectT(this)">T2a ≤4cm</div>
+      <div class="toggle-pill" data-val="T2b" onclick="selectT(this)">T2b ≤5cm</div>
+      <div class="toggle-pill" data-val="T3" onclick="selectT(this)">T3 ≤7cm</div>
+      <div class="toggle-pill" data-val="T4" onclick="selectT(this)">T4 >7cm</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--success-light);color:var(--success)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div>
+        <div class="card-title">Regional Lymph Nodes (N)</div>
+        <div class="card-desc">Nodal involvement status</div>
+      </div>
+    </div>
+    <div class="toggle-group" id="n-group">
+      <div class="toggle-pill" data-val="N0" onclick="selectN(this)">N0</div>
+      <div class="toggle-pill" data-val="N1" onclick="selectN(this)">N1 Ipsilateral peribronchial/hilar</div>
+      <div class="toggle-pill" data-val="N2" onclick="selectN(this)">N2 Ipsilateral mediastinal</div>
+      <div class="toggle-pill" data-val="N3" onclick="selectN(this)">N3 Contralateral/supraclavicular</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--danger-light);color:var(--danger)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <div>
+        <div class="card-title">Distant Metastasis (M)</div>
+        <div class="card-desc">Metastatic extent</div>
+      </div>
+    </div>
+    <div class="toggle-group" id="m-group">
+      <div class="toggle-pill" data-val="M0" onclick="selectM(this)">M0 No metastasis</div>
+      <div class="toggle-pill" data-val="M1a" onclick="selectM(this)">M1a Contralateral/pleural</div>
+      <div class="toggle-pill" data-val="M1b" onclick="selectM(this)">M1b Single extrathoracic</div>
+      <div class="toggle-pill" data-val="M1c" onclick="selectM(this)">M1c Multiple extrathoracic</div>
+    </div>
+  </div>
+
+  <button class="btn btn-primary mt-16" onclick="calculateStage()">Calculate Stage & Treatment Pathway</button>
+  <div id="stage-result"></div>
+</div>
+
+<!-- ====== PAGE 2: TREATMENT ====== -->
+<div class="page" id="page-treatment">
+  <div class="section-title" style="margin-top:16px">Treatment Pathways</div>
+  <div class="card" style="margin-top:8px">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--purple-light);color:var(--purple)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <div>
+        <div class="card-title">Select Clinical Scenario</div>
+        <div class="card-desc">Based on NCCN pathways NSCL-1 through NSCL-37</div>
+      </div>
+    </div>
+    <div class="form-group mt-8">
+      <select class="form-select" id="tx-scenario" onchange="showTreatment()">
+        <option value="">— Select stage/scenario —</option>
+        <optgroup label="Early Stage">
+          <option value="IA">Stage IA (T1abc, N0) — Peripheral</option>
+          <option value="IB-II">Stage IB-II (T2a-T2b, N0-N1; T3, N0)</option>
+          <option value="IIIA-resectable">Stage IIIA (T3, N1 / T4 ext, N0-1) — Resectable</option>
+        </optgroup>
+        <optgroup label="Locally Advanced">
+          <option value="IIIA-N2">Stage IIIA (T1-2, N2) / Stage IIIB (T3, N2)</option>
+          <option value="IIIB-N3">Stage IIIB (T1-2, N3) / Stage IIIC (T3, N3)</option>
+          <option value="IIIB-T4">Stage IIIB (T4, N2) / Stage IIIC (T4, N3)</option>
+        </optgroup>
+        <optgroup label="Metastatic">
+          <option value="IVA-M1b">Stage IVA (M1b) — Limited Metastasis</option>
+          <option value="IVB">Stage IVB (M1c) — Disseminated</option>
+        </optgroup>
+        <optgroup label="Special Scenarios">
+          <option value="sulcus">Superior Sulcus Tumor</option>
+          <option value="multiple">Multiple Lung Cancers (N0-1)</option>
+          <option value="effusion">Pleural / Pericardial Effusion (M1a)</option>
+        </optgroup>
+      </select>
+    </div>
+  </div>
+  <div id="tx-result"></div>
+</div>
+
+<!-- ====== PAGE 3: BIOMARKERS ====== -->
+<div class="page" id="page-biomarkers">
+  <div class="section-title" style="margin-top:16px">Molecular & Biomarker Testing</div>
+  <div class="card" style="margin-top:8px">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--purple-light);color:var(--purple)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      </div>
+      <div>
+        <div class="card-title">Histology</div>
+        <div class="card-desc">Determines required biomarker panel</div>
+      </div>
+    </div>
+    <div class="toggle-group mt-8" id="histo-group">
+      <div class="toggle-pill" data-val="adeno" onclick="selectHisto(this)">Adenocarcinoma</div>
+      <div class="toggle-pill" data-val="squamous" onclick="selectHisto(this)">Squamous Cell</div>
+      <div class="toggle-pill" data-val="large" onclick="selectHisto(this)">Large Cell</div>
+      <div class="toggle-pill" data-val="nos" onclick="selectHisto(this)">NSCLC NOS</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--danger-light);color:var(--danger)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div>
+        <div class="card-title">Actionable Biomarkers</div>
+        <div class="card-desc">Tap to toggle test result — NSCL-H / NSCL-19</div>
+      </div>
+    </div>
+    <div class="biomarker-grid" id="biomarker-panel">
+      <div class="biomarker-item" data-marker="EGFR" onclick="toggleBiomarker(this)">
+        <div class="biomarker-name">EGFR</div>
+        <div class="biomarker-status">Not tested</div>
+      </div>
+      <div class="biomarker-item" data-marker="ALK" onclick="toggleBiomarker(this)">
+        <div class="biomarker-name">ALK</div>
+        <div class="biomarker-status">Not tested</div>
+      </div>
+      <div class="biomarker-item" data-marker="KRAS" onclick="toggleBiomarker(this)">
+        <div class="biomarker-name">KRAS G12C</div>
+        <div class="biomarker-status">Not tested</div>
+      </div>
+      <div class="biomarker-item" data-marker="ROS1" onclick="toggleBiomarker(this)">
+        <div class="biomarker-name">ROS1</div>
+        <div class="biomarker-status">Not tested</div>
+      </div>
+      <div class="biomarker-item" data-marker="BRAF" onclick="toggleBiomarker(this)">
+        <div class="biomarker-name">BRAF V600E</div>
+        <div class="biomarker-status">Not tested</div>
+      </div>
+      <div class="biomarker-item" data-marker="NTRK" onclick="toggleBiomarker(this)">
+        <div class="biomarker-name">NTRK 1/2/3</div>
+        <div class="biomarker-status">Not tested</div>
+      </div>
+      <div class="biomarker-item" data-marker="MET" onclick="toggleBiomarker(this)">
+        <div class="biomarker-name">METex14</div>
+        <div class="biomarker-status">Not tested</div>
+      </div>
+      <div class="biomarker-item" data-marker="RET" onclick="toggleBiomarker(this)">
+        <div class="biomarker-name">RET</div>
+        <div class="biomarker-status">Not tested</div>
+      </div>
+      <div class="biomarker-item" data-marker="HER2" onclick="toggleBiomarker(this)">
+        <div class="biomarker-name">ERBB2/HER2</div>
+        <div class="biomarker-status">Not tested</div>
+      </div>
+      <div class="biomarker-item" data-marker="PDL1" onclick="toggleBiomarker(this)">
+        <div class="biomarker-name">PD-L1</div>
+        <div class="biomarker-status">Not tested</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-primary mt-16" onclick="generateBiomarkerPlan()">Generate Targeted Therapy Plan</button>
+  <div id="biomarker-result"></div>
+</div>
+
+<!-- ====== PAGE 4: EVALUATION ====== -->
+<div class="page" id="page-evaluation">
+  <div class="section-title" style="margin-top:16px">Diagnostic Evaluation</div>
+
+  <!-- Nodule evaluator -->
+  <div class="card" style="margin-top:8px">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--warning-light);color:var(--warning)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <div>
+        <div class="card-title">Pulmonary Nodule Assessment</div>
+        <div class="card-desc">Fleischner Society / NCCN DIAG-2, DIAG-3</div>
+      </div>
+    </div>
+    <div class="form-group mt-8">
+      <label class="form-label">Nodule Type</label>
+      <select class="form-select" id="nodule-type">
+        <option value="solid">Solid nodule</option>
+        <option value="ggn">Pure ground-glass (GGN)</option>
+        <option value="part-solid">Part-solid nodule</option>
+        <option value="multiple-sub">Multiple subsolid nodules</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nodule Size (mm)</label>
+      <input class="form-input" type="number" id="nodule-size" placeholder="e.g. 8" min="1" max="100">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Risk Profile</label>
+      <div class="toggle-group" id="risk-group">
+        <div class="toggle-pill active" data-val="low" onclick="selectRisk(this)">Low Risk</div>
+        <div class="toggle-pill" data-val="high" onclick="selectRisk(this)">High Risk</div>
+      </div>
+    </div>
+    <button class="btn btn-primary mt-8" onclick="evaluateNodule()">Evaluate Follow-up</button>
+    <div id="nodule-result"></div>
+  </div>
+
+  <!-- Performance Status -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--success-light);color:var(--success)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      </div>
+      <div>
+        <div class="card-title">ECOG Performance Status</div>
+        <div class="card-desc">Critical for treatment eligibility</div>
+      </div>
+    </div>
+    <div class="mt-8" id="ps-list">
+      <div class="ps-option" onclick="selectPS(this,0)"><div class="ps-label">PS 0</div><div class="ps-desc">Fully active, able to carry on all pre-disease performance without restriction</div></div>
+      <div class="ps-option" onclick="selectPS(this,1)"><div class="ps-label">PS 1</div><div class="ps-desc">Restricted in strenuous activity but ambulatory and able to do light work</div></div>
+      <div class="ps-option" onclick="selectPS(this,2)"><div class="ps-label">PS 2</div><div class="ps-desc">Ambulatory and capable of all self-care but unable to work; up >50% of waking hours</div></div>
+      <div class="ps-option" onclick="selectPS(this,3)"><div class="ps-label">PS 3</div><div class="ps-desc">Capable of only limited self-care; confined to bed or chair >50% of waking hours</div></div>
+      <div class="ps-option" onclick="selectPS(this,4)"><div class="ps-label">PS 4</div><div class="ps-desc">Completely disabled; totally confined to bed or chair</div></div>
+    </div>
+    <div id="ps-result"></div>
+  </div>
+
+  <!-- Initial Workup Checklist -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--accent-light);color:var(--accent)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div>
+        <div class="card-title">Initial Evaluation Checklist</div>
+        <div class="card-desc">NSCL-1 Workup Requirements</div>
+      </div>
+    </div>
+    <div id="eval-checklist">
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Pathology review (NSCL-A)</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">H&P including performance status & weight loss</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">CT chest + upper abdomen with contrast (incl. adrenals)</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">CBC, platelets</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Chemistry profile</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">FDG PET/CT (skull base to knees)</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">PFTs (pulmonary function tests)</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Bronchoscopy (intraoperative preferred)</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Brain MRI with contrast (Stage ≥II)</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Mediastinal lymph node evaluation</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Smoking cessation counseling (5 A's Framework)</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Integrate palliative care</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Molecular/biomarker testing (advanced stage)</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE 5: SURVEILLANCE ====== -->
+<div class="page" id="page-surveillance">
+  <div class="section-title" style="margin-top:16px">Surveillance Protocol — NSCL-16</div>
+
+  <div class="card" style="margin-top:8px">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--accent-light);color:var(--accent)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <div>
+        <div class="card-title">Select Treatment Scenario</div>
+      </div>
+    </div>
+    <div class="toggle-group mt-8" id="surv-group">
+      <div class="toggle-pill active" data-val="surgery" onclick="selectSurv(this)">Stage I-II (Surgery ± Chemo)</div>
+      <div class="toggle-pill" data-val="rt-iii" onclick="selectSurv(this)">Stage I-II (RT) / Stage III / Stage IV Oligo</div>
+    </div>
+  </div>
+
+  <div id="surv-schedule-surgery" class="card">
+    <div class="card-title" style="margin-bottom:12px">Stage I–II Post-Surgery Surveillance</div>
+    <div class="surv-row"><div class="surv-time">0–3 yr</div><div class="surv-content"><div class="surv-title">H&P + Chest CT ± contrast</div><div class="surv-detail">Every 6 months for 2–3 years</div></div></div>
+    <div class="surv-row"><div class="surv-time">3+ yr</div><div class="surv-content"><div class="surv-title">H&P + Low-dose chest CT</div><div class="surv-detail">Annually (non-contrast)</div></div></div>
+    <div class="surv-row"><div class="surv-time">Ongoing</div><div class="surv-content"><div class="surv-title">Smoking cessation counseling</div><div class="surv-detail">Every visit</div></div></div>
+    <div class="result-panel info mt-12">
+      <div class="result-title">📌 Key Notes</div>
+      <div class="result-body">
+        <strong>PET/CT</strong> is not routinely indicated for surveillance.<br>
+        <strong>Brain MRI</strong> is not routinely indicated unless symptomatic.<br>
+        FDG PET/CT may differentiate malignancy vs. atelectasis/fibrosis (but areas post-RT can remain FDG avid up to 2 years).
+      </div>
+    </div>
+  </div>
+
+  <div id="surv-schedule-rt" class="card hidden">
+    <div class="card-title" style="margin-bottom:12px">Post-RT / Stage III / Oligomet Surveillance</div>
+    <div class="surv-row"><div class="surv-time">0–3 yr</div><div class="surv-content"><div class="surv-title">H&P + Chest CT ± contrast</div><div class="surv-detail">Every 3–6 months for 3 years</div></div></div>
+    <div class="surv-row"><div class="surv-time">3–5 yr</div><div class="surv-content"><div class="surv-title">H&P + Chest CT ± contrast</div><div class="surv-detail">Every 6 months for 2 years</div></div></div>
+    <div class="surv-row"><div class="surv-time">5+ yr</div><div class="surv-content"><div class="surv-title">H&P + Low-dose chest CT</div><div class="surv-detail">Annually (non-contrast)</div></div></div>
+    <div class="surv-row"><div class="surv-time">Ongoing</div><div class="surv-content"><div class="surv-title">Smoking cessation counseling</div><div class="surv-detail">Every visit</div></div></div>
+    <div class="result-panel warning mt-12">
+      <div class="result-title">⚠️ Post-Radiation</div>
+      <div class="result-body">
+        Residual or new radiographic abnormalities may require <strong>more frequent imaging</strong>. Consider PET/CT as problem-solving tool but confirm histopathologically — areas post-RT can remain FDG avid for <strong>up to 2 years</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- Recurrence actions -->
+  <div class="card">
+    <div class="card-title" style="margin-bottom:12px">If Recurrence Detected</div>
+    <div class="result-panel danger">
+      <div class="result-title">🔍 Required Workup at Recurrence</div>
+      <div class="result-body">
+        ● PET/CT scan<br>
+        ● Brain MRI with contrast<br>
+        ● Determine: <strong>locoregional</strong> vs. <strong>distant metastasis</strong><br>
+        ● Refer to NSCL-17 for therapy for recurrence and metastasis
+      </div>
+    </div>
+  </div>
+
+  <!-- Survivorship -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--success-light);color:var(--success)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <div><div class="card-title">Survivorship Care (NSCL-G)</div></div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">Immunizations <span class="arrow">▼</span></div>
+        <div class="accordion-body">
+          ● Pneumococcal vaccination<br>
+          ● Annual influenza vaccination<br>
+          ● COVID vaccination per CDC guidance<br>
+          ● Hepatitis vaccination<br>
+          ● Herpes zoster (shingles) vaccination if age ≥50
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">Lifestyle & Monitoring <span class="arrow">▼</span></div>
+        <div class="accordion-body">
+          ● Maintain physical activity (150 min/week moderate intensity)<br>
+          ● Smoking cessation (critical for reducing second primary risk)<br>
+          ● Screen for depression and anxiety at each visit<br>
+          ● Monitor for treatment-related long-term effects<br>
+          ● Age-appropriate cancer screening
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main-content -->
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="bottom-tab active" onclick="switchPage('staging',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+    <span>Staging</span>
+  </button>
+  <button class="bottom-tab" onclick="switchPage('treatment',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+    <span>Treatment</span>
+  </button>
+  <button class="bottom-tab" onclick="switchPage('biomarkers',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+    <span>Biomarkers</span>
+  </button>
+  <button class="bottom-tab" onclick="switchPage('evaluation',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <span>Evaluation</span>
+  </button>
+  <button class="bottom-tab" onclick="switchPage('surveillance',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span>Follow-up</span>
+  </button>
+</nav>
+</div><!-- end app-shell -->
+
+<script>
+// ====== STATE ======
+let selectedT = null, selectedN = null, selectedM = null;
+let selectedPS = null, selectedHisto = null, selectedRisk = 'low';
+const biomarkerState = {};
+
+// ====== NAV ======
+function switchPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.bottom-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ====== STAGING ======
+function selectT(el) { selectPill('t-group', el); selectedT = el.dataset.val; }
+function selectN(el) { selectPill('n-group', el); selectedN = el.dataset.val; }
+function selectM(el) { selectPill('m-group', el); selectedM = el.dataset.val; }
+function selectRisk(el) { selectPill('risk-group', el); selectedRisk = el.dataset.val; }
+function selectHisto(el) { selectPill('histo-group', el); selectedHisto = el.dataset.val; }
+function selectSurv(el) {
+  selectPill('surv-group', el);
+  const v = el.dataset.val;
+  document.getElementById('surv-schedule-surgery').classList.toggle('hidden', v !== 'surgery');
+  document.getElementById('surv-schedule-rt').classList.toggle('hidden', v !== 'rt-iii');
+}
+
+function selectPill(groupId, el) {
+  document.querySelectorAll('#'+groupId+' .toggle-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function calculateStage() {
+  if (!selectedT || !selectedN || !selectedM) {
+    document.getElementById('stage-result').innerHTML = '<div class="result-panel warning mt-16"><div class="result-title">⚠️ Incomplete</div><div class="result-body">Select T, N, and M descriptors to calculate stage.</div></div>';
+    return;
+  }
+  const stage = getStage(selectedT, selectedN, selectedM);
+  const color = getStageColor(stage);
+  const pathway = getPathway(stage, selectedT, selectedN, selectedM);
+  const workup = getWorkup(stage, selectedT, selectedN);
+
+  let html = `
+    <div class="result-panel ${color} mt-16">
+      <div class="result-title">
+        <span class="stage-badge" style="background:var(--${color === 'info' ? 'accent' : color === 'success' ? 'success' : color === 'warning' ? 'warning' : color === 'danger' ? 'danger' : 'purple'}-light)">
+          ${stage}
+        </span>
+        TNM: ${selectedT} ${selectedN} ${selectedM}
+      </div>
+      <div class="result-body">
+        <strong>NCCN Pathway:</strong> ${pathway.ref}<br>
+        <strong>Group:</strong> ${pathway.group}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Pretreatment Evaluation</div>
+      <div class="timeline mt-12">`;
+  workup.forEach((w,i) => {
+    html += `<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-title">${w}</div></div>`;
+  });
+  html += `</div></div>
+    <div class="card">
+      <div class="card-title">Initial Treatment Options</div>
+      <div class="mt-12">`;
+  pathway.treatments.forEach(tx => {
+    html += `<div class="tx-node ${tx.cat}"><div class="tx-cat">${tx.catLabel}</div><div class="tx-drug">${tx.name}</div>`;
+    if (tx.note) html += `<div class="tx-note">${tx.note}</div>`;
+    html += `</div>`;
+  });
+  html += `</div></div>`;
+  document.getElementById('stage-result').innerHTML = html;
+}
+
+function getStage(t, n, m) {
+  if (m === 'M1c') return 'Stage IVB';
+  if (m === 'M1b') return 'Stage IVA';
+  if (m === 'M1a') return 'Stage IVA';
+  if (n === 'N3') {
+    if (['T3','T4'].includes(t)) return 'Stage IIIC';
+    return 'Stage IIIB';
+  }
+  if (n === 'N2') {
+    if (t === 'T4') return 'Stage IIIB';
+    if (['T3'].includes(t)) return 'Stage IIIB';
+    return 'Stage IIIA';
+  }
+  if (n === 'N1') {
+    if (t === 'T4') return 'Stage IIIA';
+    if (t === 'T3') return 'Stage IIIA';
+    if (['T2a','T2b'].includes(t)) return 'Stage IIB';
+    return 'Stage IIB';
+  }
+  // N0
+  if (t === 'T4') return 'Stage IIIA';
+  if (t === 'T3') return 'Stage IIB';
+  if (t === 'T2b') return 'Stage IIA';
+  if (t === 'T2a') return 'Stage IB';
+  return 'Stage IA';
+}
+
+function getStageColor(s) {
+  if (s.includes('IV')) return 'danger';
+  if (s.includes('III')) return 'warning';
+  if (s.includes('II')) return 'purple';
+  return 'success';
+}
+
+function getPathway(stage, t, n, m) {
+  const paths = {
+    'Stage IA': { ref:'NSCL-2', group:'Early stage peripheral', treatments:[
+      {cat:'preferred',catLabel:'Preferred',name:'Surgical resection + mediastinal LN dissection',note:'Lobectomy preferred. Segmentectomy for tumors ≤2cm peripheral.'},
+      {cat:'recommended',catLabel:'If medically inoperable',name:'SABR (Stereotactic Ablative Radiotherapy)',note:'Definitive RT. Consider IGTA (cryotherapy/microwave/RF) for select patients.'}
+    ]},
+    'Stage IB': { ref:'NSCL-3 / NSCL-4', group:'Operable, evaluate for perioperative therapy', treatments:[
+      {cat:'preferred',catLabel:'Preferred',name:'Surgery + mediastinal LN dissection ± neoadjuvant chemo',note:'Evaluate for perioperative therapy (NSCL-E). Consider adjuvant chemo for high-risk.'},
+      {cat:'recommended',catLabel:'Adjuvant (if high-risk)',name:'Chemotherapy → Osimertinib (EGFR+) or Observe',note:'High-risk: poorly differentiated, vascular invasion, visceral pleural involvement.'},
+      {cat:'circumstance',catLabel:'If inoperable',name:'Definitive RT (SABR preferred)',note:'Consider adjuvant chemo for high-risk stages IB–IIB.'}
+    ]},
+    'Stage IIA': { ref:'NSCL-3 / NSCL-4', group:'Operable, moderate stage', treatments:[
+      {cat:'preferred',catLabel:'Preferred',name:'Surgery + mediastinal LN dissection',note:'Evaluate for perioperative therapy.'},
+      {cat:'recommended',catLabel:'Adjuvant',name:'Chemo → Atezolizumab (PD-L1≥1%) or Pembrolizumab or Osimertinib (EGFR+)',note:'For high-risk patients. Test PD-L1, EGFR, ALK.'}
+    ]},
+    'Stage IIB': { ref:'NSCL-3 / NSCL-4', group:'Operable or locally advanced', treatments:[
+      {cat:'preferred',catLabel:'Category 1',name:'Chemotherapy (adjuvant) → Atezolizumab / Pembrolizumab / Osimertinib',note:'Based on biomarker results. EGFR neg + PD-L1≥1%: atezolizumab or pembrolizumab.'},
+      {cat:'recommended',catLabel:'If margins positive (R1)',name:'Re-resection ± chemo or Chemoradiation',note:'Sequential or concurrent.'},
+      {cat:'circumstance',catLabel:'If N1 + inoperable',name:'Definitive chemoradiation → Durvalumab',note:'Category 1 for stage III, 2A for stage II.'}
+    ]},
+    'Stage IIIA': { ref:'NSCL-5 / NSCL-8 / NSCL-9', group:'Locally advanced — multidisciplinary evaluation required', treatments:[
+      {cat:'preferred',catLabel:'If resectable (T3-4 N0-1)',name:'Surgery (preferred) after preoperative systemic therapy',note:'Evaluate perioperative therapy including nivolumab+chemo for tumors ≥4cm or node+.'},
+      {cat:'recommended',catLabel:'If N2 positive',name:'Definitive concurrent chemoradiation (Category 1)',note:'Followed by durvalumab (category 1). Or induction chemo ± RT → surgery if response.'},
+      {cat:'circumstance',catLabel:'If unresectable',name:'Definitive concurrent chemoradiation → Durvalumab',note:'Category 1. Standard of care for unresectable stage III.'}
+    ]},
+    'Stage IIIB': { ref:'NSCL-9 / NSCL-12 / NSCL-13', group:'Locally advanced — generally unresectable', treatments:[
+      {cat:'preferred',catLabel:'Category 1',name:'Definitive concurrent chemoradiation',note:'Followed by durvalumab consolidation (category 1) for up to 12 months.'},
+      {cat:'recommended',catLabel:'If N3 or T4N2',name:'Pathologic confirmation of N2-3 required',note:'Mediastinoscopy, EBUS, EUS, or needle biopsy.'}
+    ]},
+    'Stage IIIC': { ref:'NSCL-12 / NSCL-13', group:'Advanced locoregional — N3 disease', treatments:[
+      {cat:'preferred',catLabel:'Category 1',name:'Definitive concurrent chemoradiation → Durvalumab',note:'Pathologic confirmation of N3 required.'},
+      {cat:'circumstance',catLabel:'If metastatic disease found',name:'Treat as Stage IV',note:'Re-evaluate with PET/CT and Brain MRI.'}
+    ]},
+    'Stage IVA': { ref:'NSCL-14 / NSCL-18', group:'Metastatic disease — biomarker-driven therapy', treatments:[
+      {cat:'preferred',catLabel:'M1b: Limited metastasis',name:'Definitive local therapy (SRS, surgery) + systemic therapy',note:'Brain: SRS alone or surgery + SRS/WBRT. Other site: local therapy + treat thoracic disease.'},
+      {cat:'recommended',catLabel:'If PS 0-2',name:'Systemic therapy per biomarker results (NSCL-18/19)',note:'Establish histologic subtype + broad molecular profiling. EGFR, ALK, KRAS, ROS1, BRAF, NTRK, MET, RET, HER2, PD-L1.'},
+      {cat:'circumstance',catLabel:'If PS 3-4',name:'Best supportive care or palliative systemic therapy',note:'NCCN Guidelines for Palliative Care.'}
+    ]},
+    'Stage IVB': { ref:'NSCL-18 / NSCL-19', group:'Disseminated metastatic — systemic therapy', treatments:[
+      {cat:'preferred',catLabel:'Mandatory',name:'Broad molecular profiling + PD-L1 testing',note:'Identify actionable drivers: EGFR, ALK, KRAS G12C, ROS1, BRAF V600E, NTRK, METex14, RET, ERBB2. Test via NGS panel.'},
+      {cat:'recommended',catLabel:'PS 0-2',name:'Systemic therapy per biomarker (NSCL-19 → NSCL-37)',note:'Targeted therapy if driver mutation+. Immunotherapy ± chemo if no driver.'},
+      {cat:'circumstance',catLabel:'PS 3-4',name:'Best supportive care',note:'Palliative care integration essential.'}
+    ]}
+  };
+  return paths[stage] || paths['Stage IVB'];
+}
+
+function getWorkup(stage, t, n) {
+  const base = ['Pathology review','H&P (performance status + weight loss)','CT chest + upper abdomen with contrast','CBC, platelets + chemistry profile','Smoking cessation counseling','Integrate palliative care'];
+  if (stage.includes('IA')) return [...base, 'PFTs', 'Bronchoscopy (intraoperative preferred)', 'Consider PET/CT if not done', 'Consider mediastinal LN evaluation'];
+  if (stage.includes('IB') || stage.includes('II')) return [...base, 'PFTs', 'Bronchoscopy', 'Pathologic mediastinal LN evaluation', 'FDG PET/CT', 'Brain MRI with contrast (Stage II+)', 'Evaluate for perioperative therapy'];
+  if (stage.includes('III')) return [...base, 'PFTs', 'Bronchoscopy', 'Pathologic mediastinal LN evaluation', 'FDG PET/CT', 'Brain MRI with contrast', 'MRI spine/thoracic inlet (if superior sulcus)', 'Evaluate for perioperative therapy'];
+  return [...base, 'FDG PET/CT', 'Brain MRI with contrast', 'Biomarker testing (NSCL-18)', 'Pathologic confirmation of metastatic lesion if possible'];
+}
+
+// ====== TREATMENT PAGE ======
+function showTreatment() {
+  const v = document.getElementById('tx-scenario').value;
+  if (!v) { document.getElementById('tx-result').innerHTML = ''; return; }
+  const data = getTreatmentData(v);
+  let html = `<div class="card"><div class="card-title">${data.title}</div><div class="text-sm mt-8" style="color:var(--text-secondary)">${data.desc}</div><div class="mt-12">`;
+  data.steps.forEach(s => {
+    html += `<div class="tx-node ${s.cat}"><div class="tx-cat">${s.catLabel}</div><div class="tx-drug">${s.name}</div>`;
+    if (s.note) html += `<div class="tx-note">${s.note}</div>`;
+    html += `</div>`;
+  });
+  html += `</div></div>`;
+  if (data.adjuvant) {
+    html += `<div class="card"><div class="card-title">Adjuvant / Post-Treatment</div><div class="mt-12">`;
+    data.adjuvant.forEach(a => {
+      html += `<div class="tx-node ${a.cat}"><div class="tx-cat">${a.catLabel}</div><div class="tx-drug">${a.name}</div>`;
+      if (a.note) html += `<div class="tx-note">${a.note}</div>`;
+      html += `</div>`;
+    });
+    html += `</div></div>`;
+  }
+  document.getElementById('tx-result').innerHTML = html;
+}
+
+function getTreatmentData(v) {
+  const db = {
+    'IA': {title:'Stage IA (T1abc, N0) — NSCL-2',desc:'Peripheral tumor ≤3cm, no nodal involvement. Evaluate operability and mediastinal nodes.',
+      steps:[
+        {cat:'preferred',catLabel:'Operable + N0',name:'Surgical resection + mediastinal LN dissection/sampling',note:'Lobectomy preferred. Segmentectomy acceptable for tumors ≤2cm. Sublobar resection with ≥2cm margins or margins ≥ size of nodule.'},
+        {cat:'circumstance',catLabel:'Medically inoperable',name:'Definitive SABR (preferred) or IGTA',note:'IGTA: cryotherapy, microwave, or radiofrequency. For select patients not receiving SABR.'}
+      ],
+      adjuvant:[
+        {cat:'recommended',catLabel:'Stage IA (all T1)',name:'Observe — no adjuvant therapy',note:'If margins negative (R0).'},
+        {cat:'circumstance',catLabel:'If R1/R2 margins',name:'Re-resection (preferred) or RT (category 2B)',note:''}
+      ]},
+    'IB-II': {title:'Stage IB–II / IIIA (T3,N1) — NSCL-3',desc:'Evaluate for perioperative therapy. Multidisciplinary assessment. Brain MRI for stage ≥II.',
+      steps:[
+        {cat:'preferred',catLabel:'Operable + N0–N1',name:'Surgery + mediastinal LN dissection after preoperative systemic therapy if planned',note:'Consider nivolumab + chemo for tumors ≥4cm or node positive (NSCL-E).'},
+        {cat:'recommended',catLabel:'Inoperable + N0',name:'Definitive SABR',note:'Consider adjuvant chemotherapy for high-risk IB–IIB.'},
+        {cat:'circumstance',catLabel:'Inoperable + N1',name:'Definitive chemoradiation → Durvalumab',note:'Category 1 for stage III; category 2A for stage II.'}
+      ],
+      adjuvant:[
+        {cat:'preferred',catLabel:'Stage IIB–IIIA, R0',name:'Chemotherapy (cat 1) → Atezolizumab or Pembrolizumab or Osimertinib',note:'Atezolizumab: PD-L1≥1%, EGFR/ALK negative. Pembrolizumab: EGFR/ALK negative. Osimertinib: EGFR exon 19 del or L858R.'},
+        {cat:'recommended',catLabel:'Stage IB (high-risk)',name:'Chemotherapy → Osimertinib (if EGFR+)',note:'High-risk: poorly differentiated, vascular invasion, wedge resection, tumors >4cm, visceral pleural involvement, Nx.'}
+      ]},
+    'IIIA-resectable': {title:'Stage IIIA (T3,N1 / T4 ext, N0-1) — NSCL-5/7',desc:'Resectable locally advanced. Includes superior sulcus, chest wall, proximal airway, mediastinum.',
+      steps:[
+        {cat:'preferred',catLabel:'Resectable',name:'Surgery after preoperative systemic therapy if planned',note:'Chest wall/proximal airway: en bloc resection. T4 extension: surgical reevaluation.'},
+        {cat:'recommended',catLabel:'If T4 unresectable',name:'Definitive concurrent chemoradiation (Category 1)',note:'Followed by durvalumab (category 1).'},
+        {cat:'circumstance',catLabel:'Superior sulcus',name:'Preoperative concurrent chemoradiation → surgery',note:'If resectable: surgery + chemo ± atezolizumab/pembrolizumab/osimertinib. If unresectable: complete definitive chemoRT → durvalumab.'}
+      ]},
+    'IIIA-N2': {title:'Stage IIIA (T1-2, N2) / IIIB (T3, N2) — NSCL-8/9',desc:'N2 disease confirmed. Options depend on resectability and response to induction.',
+      steps:[
+        {cat:'preferred',catLabel:'Category 1',name:'Definitive concurrent chemoradiation → Durvalumab',note:'Standard of care. Durvalumab consolidation for up to 12 months after no progression on chemoRT.'},
+        {cat:'recommended',catLabel:'Selected patients',name:'Induction systemic therapy ± RT → re-evaluation → surgery',note:'If no progression: surgery + consider RT. Requires multidisciplinary evaluation.'},
+        {cat:'circumstance',catLabel:'If T3 invasion + N2',name:'Definitive concurrent chemoradiation → Durvalumab (Category 1)',note:'Not typically candidates for surgery.'}
+      ]},
+    'IIIB-N3': {title:'Stage IIIB (T1-2,N3) / IIIC (T3,N3) — NSCL-12',desc:'N3 disease requires pathologic confirmation. Not surgical candidates.',
+      steps:[
+        {cat:'preferred',catLabel:'N3 confirmed, Category 1',name:'Definitive concurrent chemoradiation → Durvalumab',note:'Durvalumab consolidation category 1.'},
+        {cat:'recommended',catLabel:'Pathologic confirmation N3',name:'Mediastinoscopy / EBUS / EUS / Needle biopsy / Supraclavicular LN biopsy',note:'Must confirm N3 before treatment.'}
+      ]},
+    'IIIB-T4': {title:'Stage IIIB (T4,N2) / IIIC (T4,N3) — NSCL-13',desc:'Advanced locoregional disease. Confirm nodal status pathologically.',
+      steps:[
+        {cat:'preferred',catLabel:'Category 1',name:'Definitive concurrent chemoradiation → Durvalumab',note:'For both ipsilateral N2 and contralateral N3 disease.'},
+        {cat:'circumstance',catLabel:'If T4 N0-1 (ipsi neg)',name:'Treat as Stage IIIA (NSCL-7)',note:'Surgery may be an option.'}
+      ]},
+    'IVA-M1b': {title:'Stage IVA (M1b) — Limited Metastasis — NSCL-14/15',desc:'Single extrathoracic metastatic site. Assess PS and feasibility of definitive local therapy.',
+      steps:[
+        {cat:'preferred',catLabel:'Brain metastasis',name:'SRS alone or Surgical resection → SRS/WBRT',note:'If symptomatic or warranted for diagnosis.'},
+        {cat:'recommended',catLabel:'Other single site + PS 0-2',name:'Definitive local therapy + treatment of thoracic disease',note:'Consider systemic therapy (NSCL-18) and restaging to confirm non-progression, then definitive local therapy.'},
+        {cat:'circumstance',catLabel:'PS 3-4 or multiple lesions',name:'Systemic therapy per biomarker results (NSCL-18)',note:'Best supportive care if PS 3-4.'}
+      ]},
+    'IVB': {title:'Stage IVB (M1c) — Disseminated Metastatic — NSCL-18/19',desc:'Biomarker-driven systemic therapy. Broad molecular profiling mandatory.',
+      steps:[
+        {cat:'preferred',catLabel:'Mandatory testing',name:'Establish histology + broad molecular profiling + PD-L1',note:'EGFR, ALK, KRAS G12C, ROS1, BRAF V600E, NTRK, METex14, RET, ERBB2/HER2, PD-L1. NGS-based panel recommended.'},
+        {cat:'recommended',catLabel:'If actionable driver found',name:'Targeted therapy per biomarker (NSCL-20 to NSCL-35)',note:'Osimertinib (EGFR), Alectinib/Brigatinib/Lorlatinib (ALK), Sotorasib/Adagrasib (KRAS), etc.'},
+        {cat:'circumstance',catLabel:'No driver + PD-L1≥50%',name:'Pembrolizumab monotherapy or Pembrolizumab + chemo',note:'NSCL-36. If PD-L1 <1%: chemotherapy + immunotherapy combination (NSCL-37).'}
+      ]},
+    'sulcus': {title:'Superior Sulcus Tumor — NSCL-6',desc:'T3 invasion N0-1 or T4 extension N0-1. MRI spine + thoracic inlet required.',
+      steps:[
+        {cat:'preferred',catLabel:'If possibly resectable (T3)',name:'Preoperative concurrent chemoradiation → Surgery',note:'Surgery + chemo → adjuvant atezolizumab/pembrolizumab/osimertinib per biomarker.'},
+        {cat:'recommended',catLabel:'If resectable after eval',name:'Surgery + chemotherapy → adjuvant immunotherapy/TKI',note:'Based on PD-L1, EGFR status.'},
+        {cat:'circumstance',catLabel:'Unresectable (T4 or post-chemoRT)',name:'Complete definitive chemoradiation → Durvalumab (Cat 1)',note:''}
+      ]},
+    'multiple': {title:'Multiple Lung Cancers (N0-1) — NSCL-11',desc:'Suspected or confirmed synchronous cancers. Multidisciplinary evaluation essential.',
+      steps:[
+        {cat:'preferred',catLabel:'Stable/slow-growing',name:'Observation',note:'Small subsolid nodules with slow growth can be observed.'},
+        {cat:'recommended',catLabel:'Dominant nodule with growth',name:'Parenchymal-sparing resection (preferred) or SABR or IGTA',note:'Lung-sparing approach preferred. Evaluate in multidisciplinary setting.'},
+        {cat:'circumstance',catLabel:'Definitive local therapy not possible',name:'Palliative chemo ± local palliative therapy, or observe',note:'Consider systemic therapy per NSCL-18.'}
+      ]},
+    'effusion': {title:'Pleural / Pericardial Effusion (M1a) — NSCL-13',desc:'Thoracentesis/pericardiocentesis + cytology. Thoracoscopy if indeterminate.',
+      steps:[
+        {cat:'preferred',catLabel:'If cytology positive',name:'Local therapy (pleurodesis, small catheter drainage, pericardial window) + systemic therapy',note:'Treat as stage IV disease (NSCL-18).'},
+        {cat:'recommended',catLabel:'If cytology negative',name:'Treat according to TNM stage',note:'Exclude effusion as staging descriptor if non-bloody, non-exudative, and multiple negative cytologies.'}
+      ]}
+  };
+  return db[v] || {title:'Select a scenario',desc:'',steps:[],adjuvant:null};
+}
+
+// ====== BIOMARKERS ======
+function toggleBiomarker(el) {
+  const m = el.dataset.marker;
+  const states = ['','positive','negative'];
+  const labels = ['Not tested','⊕ Positive','⊖ Negative'];
+  let current = biomarkerState[m] || 0;
+  current = (current + 1) % 3;
+  biomarkerState[m] = current;
+  el.className = 'biomarker-item' + (current === 1 ? ' positive' : current === 2 ? ' negative' : '');
+  el.querySelector('.biomarker-status').textContent = labels[current];
+}
+
+function generateBiomarkerPlan() {
+  const positives = [];
+  const negatives = [];
+  const untested = [];
+  const required = ['EGFR','ALK','KRAS','ROS1','BRAF','NTRK','MET','RET','HER2','PDL1'];
+
+  required.forEach(m => {
+    const s = biomarkerState[m] || 0;
+    if (s === 1) positives.push(m);
+    else if (s === 2) negatives.push(m);
+    else untested.push(m);
+  });
+
+  let html = '';
+
+  if (untested.length > 0) {
+    html += `<div class="result-panel warning mt-16"><div class="result-title">⚠️ Pending Tests (${untested.length})</div><div class="result-body"><strong>${untested.join(', ')}</strong><br>NCCN strongly recommends broad molecular profiling via NGS for all advanced NSCLC. If tissue insufficient, consider repeat biopsy and/or plasma (cfDNA) testing.</div></div>`;
+  }
+
+  if (positives.length > 0) {
+    positives.forEach(p => {
+      const therapy = getTargetedTherapy(p);
+      html += `<div class="result-panel danger mt-16"><div class="result-title">🎯 ${p} Positive — Targeted Therapy Available</div><div class="result-body">${therapy}</div></div>`;
+    });
+  }
+
+  if (positives.length === 0 && untested.length === 0) {
+    const pdl1 = biomarkerState['PDL1'];
+    if (pdl1 === 2) {
+      html += `<div class="result-panel info mt-16"><div class="result-title">📋 No Actionable Driver — PD-L1 Negative</div><div class="result-body"><strong>NSCL-37:</strong> Chemotherapy + immunotherapy combination recommended.<br><br><strong>Preferred options (adenocarcinoma):</strong><br>• Carboplatin/pemetrexed/pembrolizumab<br>• Carboplatin/paclitaxel/bevacizumab/atezolizumab<br><br><strong>Preferred options (squamous):</strong><br>• Carboplatin/paclitaxel or nab-paclitaxel/pembrolizumab<br>• Nivolumab/ipilimumab/chemotherapy</div></div>`;
+    } else {
+      html += `<div class="result-panel info mt-16"><div class="result-title">📋 No Actionable Driver — PD-L1 Status Determines IO Strategy</div><div class="result-body">All actionable biomarkers are negative. Treatment follows NSCL-36/37 based on PD-L1 expression and histology. Mark PD-L1 as positive or negative above for specific recommendations.</div></div>`;
+    }
+  }
+
+  document.getElementById('biomarker-result').innerHTML = html;
+}
+
+function getTargetedTherapy(marker) {
+  const therapies = {
+    'EGFR': `<strong>NSCL-20 — EGFR exon 19 del / L858R:</strong><br>
+      • <strong>Preferred 1st-line:</strong> Osimertinib (category 1)<br>
+      • Other recommended: Erlotinib, Afatinib, Gefitinib, Dacomitinib (all cat 1), Erlotinib+ramucirumab, Erlotinib+bevacizumab<br>
+      • <strong>Subsequent (on osimertinib):</strong> Platinum-based chemo ± IO<br>
+      • <strong>Subsequent (on 1st/2nd gen TKI):</strong> T790M testing → Osimertinib if T790M+<br><br>
+      <strong>NSCL-23 — EGFR S768I/L861Q/G719X:</strong> Afatinib or Osimertinib (preferred)<br>
+      <strong>NSCL-24 — EGFR exon 20 insertion:</strong> Standard chemo 1st-line → Amivantamab or Mobocertinib (subsequent)`,
+    'ALK': `<strong>NSCL-26 — ALK rearrangement:</strong><br>
+      • <strong>Preferred 1st-line:</strong> Alectinib (cat 1), Brigatinib (cat 1), or Lorlatinib (cat 1)<br>
+      • Other recommended: Ceritinib (cat 1)<br>
+      • Useful in certain circumstances: Crizotinib (cat 1)<br>
+      • <strong>Subsequent:</strong> Lorlatinib (if not previously given, especially ALK G1202R). Otherwise systemic chemo.<br>
+      • Note: PD-1/PD-L1 monotherapy less effective in ALK+ NSCLC`,
+    'KRAS': `<strong>NSCL-25 — KRAS G12C mutation:</strong><br>
+      • <strong>1st-line:</strong> Standard systemic therapy (chemo ± IO per NSCL-K)<br>
+      • <strong>Subsequent (≥2nd line):</strong> Sotorasib or Adagrasib<br>
+      • Do NOT switch between sotorasib and adagrasib at progression (same mechanism)`,
+    'ROS1': `<strong>NSCL-29 — ROS1 rearrangement:</strong><br>
+      • <strong>Preferred 1st-line:</strong> Crizotinib (cat 1) or Entrectinib<br>
+      • <strong>Subsequent:</strong> Lorlatinib. Consider platinum/pemetrexed ± pembrolizumab.`,
+    'BRAF': `<strong>NSCL-31 — BRAF V600E mutation:</strong><br>
+      • <strong>Preferred 1st-line:</strong> Dabrafenib + Trametinib<br>
+      • Alternatively: Standard systemic therapy (NSCL-K)<br>
+      • <strong>Subsequent:</strong> Dabrafenib + Trametinib (if not given 1st-line)`,
+    'NTRK': `<strong>NSCL-32 — NTRK 1/2/3 gene fusion:</strong><br>
+      • <strong>1st-line/subsequent:</strong> Larotrectinib or Entrectinib<br>
+      • Alternatively: Standard systemic therapy<br>
+      • Rare alteration (<1% NSCLC) — NGS panel recommended for detection`,
+    'MET': `<strong>NSCL-33 — METex14 skipping mutation:</strong><br>
+      • <strong>Preferred 1st-line:</strong> Capmatinib or Tepotinib<br>
+      • Alternatively: Standard systemic therapy (NSCL-K)<br>
+      • <strong>Subsequent:</strong> Capmatinib or Tepotinib (if not given 1st-line)`,
+    'RET': `<strong>NSCL-34 — RET rearrangement:</strong><br>
+      • <strong>Preferred 1st-line:</strong> Selpercatinib or Pralsetinib<br>
+      • Alternatively: Standard systemic therapy<br>
+      • <strong>Subsequent:</strong> Selpercatinib or Pralsetinib (if not given 1st-line)`,
+    'HER2': `<strong>NSCL-35 — ERBB2 (HER2) mutation:</strong><br>
+      • <strong>1st-line:</strong> Standard systemic therapy (NSCL-K)<br>
+      • <strong>Subsequent:</strong> Trastuzumab deruxtecan (T-DXd)<br>
+      • Note: HER2 mutations (not amplification/overexpression) define this actionable subset`,
+    'PDL1': `<strong>PD-L1 Expression — Immunotherapy guidance:</strong><br>
+      • <strong>PD-L1 ≥50% (no driver):</strong> Pembrolizumab monotherapy (NSCL-36) or Pembrolizumab+chemo<br>
+      • <strong>PD-L1 1-49% (no driver):</strong> Chemo + immunotherapy combination (NSCL-36)<br>
+      • <strong>PD-L1 <1% (no driver):</strong> Chemo + immunotherapy (NSCL-37). Ipilimumab/nivolumab/chemo is an option.<br>
+      • <strong>Adjuvant:</strong> Atezolizumab (PD-L1≥1%) or Pembrolizumab after surgery+chemo for stage II-IIIA`
+  };
+  return therapies[marker] || 'Consult NCCN guidelines for specific recommendations.';
+}
+
+// ====== NODULE EVALUATION ======
+function evaluateNodule() {
+  const type = document.getElementById('nodule-type').value;
+  const size = parseInt(document.getElementById('nodule-size').value);
+  const risk = selectedRisk;
+
+  if (!size || size < 1) {
+    document.getElementById('nodule-result').innerHTML = '<div class="result-panel warning mt-12"><div class="result-title">⚠️ Enter nodule size</div></div>';
+    return;
+  }
+
+  let rec = '', color = 'info';
+
+  if (type === 'solid') {
+    if (risk === 'low') {
+      if (size < 6) { rec = '<strong>No routine follow-up</strong> recommended.'; color = 'success'; }
+      else if (size <= 8) { rec = '<strong>CT at 6–12 months.</strong> If stable → no routine follow-up.'; color = 'info'; }
+      else { rec = '<strong>Consider CT at 3 months, PET/CT, or biopsy.</strong> High suspicion warrants tissue confirmation.'; color = 'warning'; }
+    } else {
+      if (size < 6) { rec = '<strong>Optional CT at 12 months.</strong> If stable → no routine follow-up.'; color = 'success'; }
+      else if (size <= 8) { rec = '<strong>CT at 6–12 months</strong> → if stable, <strong>repeat CT at 18–24 months.</strong>'; color = 'info'; }
+      else { rec = '<strong>Consider CT at 3 months, PET/CT, or biopsy.</strong> PET positive = SUV above mediastinal blood pool. False negatives possible with small nodules or low-density (GGO).'; color = 'warning'; }
+    }
+  } else if (type === 'ggn') {
+    if (size < 6) { rec = '<strong>No routine follow-up</strong> for pure GGN <6mm.'; color = 'success'; }
+    else { rec = '<strong>CT at 6–12 months</strong> to confirm no growth/solid component → then <strong>CT every 2 years until 5 years.</strong> Non-solid nodules may require longer follow-up to exclude indolent adenocarcinoma.'; color = 'info'; }
+  } else if (type === 'part-solid') {
+    if (size < 6) { rec = '<strong>No routine follow-up</strong> for part-solid <6mm.'; color = 'success'; }
+    else { rec = '<strong>CT at 3–6 months</strong> → confirm no growth/change in solid component → <strong>annual CT for 5 years.</strong> If solid component ≥6mm: <strong>consider PET/CT or biopsy.</strong>'; color = 'warning'; }
+  } else {
+    if (size < 6) { rec = '<strong>CT at 3–6 months.</strong> If stable → consider CT at 2 and 4 years.'; color = 'info'; }
+    else { rec = '<strong>CT at 3–6 months.</strong> Management based on most suspicious nodule(s). If solid component ≥6mm: <strong>consider PET/CT or biopsy.</strong>'; color = 'warning'; }
+  }
+
+  document.getElementById('nodule-result').innerHTML = `
+    <div class="result-panel ${color} mt-12">
+      <div class="result-title">📋 Recommendation (Fleischner / NCCN DIAG-2/3)</div>
+      <div class="result-body">
+        <strong>Type:</strong> ${type === 'solid' ? 'Solid' : type === 'ggn' ? 'Pure ground-glass' : type === 'part-solid' ? 'Part-solid' : 'Multiple subsolid'} | <strong>Size:</strong> ${size}mm | <strong>Risk:</strong> ${risk === 'high' ? 'High' : 'Low'}<br><br>
+        ${rec}<br><br>
+        <em style="font-size:11px">Adapted from Fleischner Society 2017 (MacMahon H, et al. Radiology 2017;284:228-243). LDCT preferred unless contrast enhancement needed. The most important radiologic factor is change or stability compared with prior imaging.</em>
+      </div>
+    </div>`;
+}
+
+// ====== PERFORMANCE STATUS ======
+function selectPS(el, ps) {
+  document.querySelectorAll('.ps-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPS = ps;
+  let note = '';
+  if (ps <= 1) note = '<span class="tag tag-green">Eligible</span> for surgery, full-dose chemoradiation, immunotherapy, and all systemic therapy regimens.';
+  else if (ps === 2) note = '<span class="tag tag-amber">Eligible with caution</span> for systemic therapy. EGFR TKIs (osimertinib, etc.) eligible PS 0–4. Chemo combinations may require dose adjustment.';
+  else note = '<span class="tag tag-red">Limited options</span> — Best supportive care primary consideration. EGFR/ALK TKIs may be used PS 0–4. Chemotherapy generally not recommended.';
+  document.getElementById('ps-result').innerHTML = `<div class="result-panel ${ps<=1?'success':ps===2?'warning':'danger'} mt-12"><div class="result-title">ECOG PS ${ps} — Treatment Eligibility</div><div class="result-body">${note}</div></div>`;
+}
+
+// ====== UTILITIES ======
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  el.parentElement.querySelector('.check-text').classList.toggle('checked');
+}
+
+function toggleAccordion(el) {
+  el.classList.toggle('open');
+  el.nextElementSibling.classList.toggle('open');
+}
+</script>
+</body>
+</html>
